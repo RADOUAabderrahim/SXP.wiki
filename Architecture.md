@@ -15,5 +15,5 @@ in these class we decorate our action like persist action ( `persist(Item entity
 
 note : 
 * were using a `ParserFactory` to create our parser (This façade Design Pattern must be respected at all times).
-*`CryptoUserManagerDecorator` and `CryptoItemManagerDecorator` will be used in controller.
+* `CryptoUserManagerDecorator` and `CryptoItemManagerDecorator` will be used in controller.
 
