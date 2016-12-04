@@ -14,6 +14,9 @@ Contains decorator class's for Entities like `User`, `Item` we have `CryptoUserM
 in these class we decorate our action like persist action ( `persist(Item entity)` ) to do additional work like hashing by parsing the entity before inserting it into database.
 
 note : 
-* were using a `ParserFactory` to create our parser (This façade Design Pattern must be respected at all times).
+* were using a `ParserFactory` to create our parser (façade Design Pattern must be respected at all times).
 * `CryptoUserManagerDecorator` and `CryptoItemManagerDecorator` will be used in controller.
+***
+
+* `crypt`
 
