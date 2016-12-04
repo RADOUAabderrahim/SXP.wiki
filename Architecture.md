@@ -16,6 +16,11 @@ in these class we decorate our action like persist action ( `persist(Item entity
 note : 
 * were using a `ParserFactory` to create our parser (façade Design Pattern must be respected at all times).
 * `CryptoUserManagerDecorator` and `CryptoItemManagerDecorator` will be used in controller.
+
 ***
 
 #* `crypt`
+* `crypt.annotations` : contains the interface class's for annotations
+1. `CryptCryptAnnotation` 
+2. `CryptHashAnnotation`
+3. `CryptSigneAnnotation`
