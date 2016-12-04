@@ -9,15 +9,17 @@
 3) After the search of the item and check there  signatures ,we have to notify the controller.
 We have to process the case where the signature is wrong.
 
-***
-
-4) Create the annotation resilience.
-
-5) Add the resilience annotation in the fields of the class that will be send on the network.  
-
-6) Implements the action of resilience in the parser.
+4) Implement unit test for sign and check action  (after (2)).
 
 ***
 
-7) Writing Tests for actions check, encrypt, decrypt and resilience action.
+5) Create the annotation resilience.
+
+6) Add the resilience annotation in the fields of the class that will be send on the network.  
+
+7) Implements the action of resilience in the parser.
+
+***
+
+8) Writing Tests for actions encrypt, decrypt and resilience action.
 
