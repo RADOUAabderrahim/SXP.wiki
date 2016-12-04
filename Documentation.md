@@ -45,20 +45,64 @@ The main classes in this package are located in the two sub-packages `crypt.anno
 
 *  1- `CryptCryptAnnotation` :
  
-mark field to be encrypted and decrypted by using attribute annotation `cryptByKey` and `decryptByKey` 
+mark field to be encrypted or decrypted by using attribute annotation `cryptByKey` and `decryptByKey`.
 
 *  2- `CryptHashAnnotation` : 
 
-mark field to be hashed by using `@CryptHashAnnotation` above the field
+mark field to be hashed by using `@CryptHashAnnotation` above the field.
 
 *  3- `CryptSigneAnnotation`
 
-using `@CryptSigneAnnotation` on field to generate a signature for that entity by concatenate data from other fields. 
-the fields list described by the attribute `signeWithFields`, and can be checked using key stored in field described by the attribute `checkByKey`. 
+using `@CryptSigneAnnotation` on field to generate a signature for that entity by concatenate data from other fields, the fields list described by the attribute `signeWithFields`, and can be checked using the key stored in field described by the attribute `checkByKey`. 
 Example :
 
     @CryptSigneAnnotation(signeWithFields={"title","description","username","pbkey"},checkByKey="pbkey")
     private ElGamalSignEntity signature;
 
 
+
+`crypt.utils` : contains `CryptoParser` and `AbstractParser`. 
+
+in AbstractParser we store the fields of each categories in a HashTable and in `CryptoParser` we execute action on that table categories according to parameter ParserAction.
+
+for each action in `CryptoParser` we have a function that well be executed.
+
+    for (ParserAction action : actions) {
+			switch (action) {
+			case HasherAction:
+				hasherFields();
+				break;
+			case CryptAction:
+				cryptFields();
+				break;
+			case DecryptAction:
+				decryptFields();
+				break;
+			case SigneAction:
+				signeFields();
+				break;
+			case CheckAction:
+				checkSignature();
+				break;
+			case Resilience:
+				resilienceFields();
+				break;
+			}
+		}
+  
+#* `model.entity`
+
+using annotation on entities to hash action :
+
+        @CryptHashAnnotation
+        @XmlElement(name="passwordHash")
+        @NotNull
+        private byte[] passwordHash;
+
+using annotation on entities to sign :
+
+        @CryptSigneAnnotation(signeWithFields={"id","nick","createdAt","passwordHash","salt"},checkByKey="keys")
+        @XmlElement(name="signature")
+        @NotNull
+        private ElGamalSignEntity signature;
 
