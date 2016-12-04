@@ -10,7 +10,7 @@ There are three main java package in this project we working on.
 
 ***
 
-* `controller.managers`
+* `controller.managers` :
 Contains our decorator for Entities like `User`, `Item` we have `CryptoUserManagerDecorator`, `CryptoItemManagerDecorator`
 
 
