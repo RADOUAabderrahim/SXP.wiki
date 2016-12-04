@@ -38,8 +38,27 @@ example :
 ***
 
 #* `crypt`
-* `crypt.annotations` : contains the interface class's for annotations
-*  1- `CryptCryptAnnotation` 
-*  2- `CryptHashAnnotation`
+
+The main classes in this package are located in the two sub-packages `crypt.annotations` and `crypt.utils`
+
+`crypt.annotations` : this package contains three annotation interface, each interface represents one or two action that will be executed on field.  
+
+*  1- `CryptCryptAnnotation` :
+ 
+mark field to be encrypted and decrypted by using attribute annotation `cryptByKey` and `decryptByKey` 
+
+*  2- `CryptHashAnnotation` : 
+
+mark field to be hashed by using `@CryptHashAnnotation` above the field
+
 *  3- `CryptSigneAnnotation`
+
+using `@CryptSigneAnnotation` on field to generate a signature for that entity by concatenate data from other fields. 
+the fields list described by the attribute `signeWithFields`, and can be checked using key stored in field described by the attribute `checkByKey`. 
+Example :
+
+    @CryptSigneAnnotation(signeWithFields={"title","description","username","pbkey"},checkByKey="pbkey")
+    private ElGamalSignEntity signature;
+
+
 
